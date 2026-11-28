@@ -1,5 +1,5 @@
 const visitorCountUrl = 'https://steamul-pos.azurewebsites.net/Reports/GetVisitorCount';
-const termSensorsUrl = 'https://thermo-sensor.azurewebsites.net/api/Thermo/6164FB7E?id=1&id=2&id=3&id=4&id=5';
+const termSensorsUrl = 'https://thermo-sensor.azurewebsites.net/api/Thermo/6164FB7E?id=1&id=2&id=4&id=5&id=6';
 
 // Initialize gauge and temperature indicators when document is ready
 $(function () {
@@ -99,11 +99,11 @@ $(function () {
 	$.get({
 		url: termSensorsUrl,
 		success: function (d) {
-			radials[0].setValueAnimated(d.find((e) => e.id == 1).v);
-			radials[1].setValueAnimated(d.find((e) => e.id == 2).v);
-			radials[2].setValueAnimated(d.find((e) => e.id == 5).v);
-			radials[3].setValueAnimated(d.find((e) => e.id == 4).v);
-			radials[4].setValueAnimated(d.find((e) => e.id == 3).v);
+			const reading0 = d.find((e) => e.id == 1); if (reading0) radials[0].setValueAnimated(reading0.v);
+			const reading1 = d.find((e) => e.id == 2); if (reading1) radials[1].setValueAnimated(reading1.v);
+			const reading2 = d.find((e) => e.id == 5); if (reading2) radials[2].setValueAnimated(reading2.v);
+			const reading3 = d.find((e) => e.id == 4); if (reading3) radials[3].setValueAnimated(reading3.v);
+			const reading4 = d.find((e) => e.id == 6); if (reading4) radials[4].setValueAnimated(reading4.v);
 		},
 	});
 });
