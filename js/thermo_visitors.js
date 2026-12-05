@@ -1,5 +1,5 @@
 const visitorCountUrl = 'https://steamul-pos.azurewebsites.net/Reports/GetVisitorCount';
-const termSensorsUrl = 'https://thermo-sensor.azurewebsites.net/api/Thermo/6164FB7E?id=1&id=2&id=4&id=5&id=6';
+const thermoSensorsUrl = 'https://thermo-sensor.azurewebsites.net/api/Thermo/6164FB7E';
 
 // Initialize gauge and temperature indicators when document is ready
 $(function () {
@@ -45,65 +45,58 @@ $(function () {
 		}
 	})();
 
-	var initParam = {
-		gaugeType: steelseries.GaugeType.TYPE4,
-		size: 80,
-		// area: [steelseries.Section(100, 125, 'rgba(220, 0, 0, 0.3)')],
-		unitString: '°C',
-		maxValue: 120,
-		minValue: 10,
+	// Match the Thermo-Sensor dashboard's ranges for each sensor.
+	const blueRanges = {
+		1: [80, 100],
+		6: [90, 100],
+		2: [90, 100],
+		4: [40, 60],
+		5: [90, 100],
 	};
-	var radials = [
-		new steelseries.Radial(
-			'canvasRadial0',
-			$.extend(initParam, {
-				titleString: $('#canvasRadial0')[0].title,
-				area: [steelseries.Section(100, 140, 'rgba(220, 0, 0, 0.3)')],
-			})
-		),
-		new steelseries.Radial(
-			'canvasRadial1',
-			$.extend(initParam, {
-				titleString: $('#canvasRadial1')[0].title,
-				area: null,
-			})
-		),
-		new steelseries.Radial(
-			'canvasRadial2',
-			$.extend(initParam, {
-				titleString: $('#canvasRadial2')[0].title,
-				area: [steelseries.Section(80, 90, 'rgba(220, 0, 0, 0.3)')],
-			})
-		),
-		new steelseries.Radial(
-			'canvasRadial3',
-			$.extend(initParam, {
-				titleString: $('#canvasRadial3')[0].title,
-				area: [steelseries.Section(50, 70, 'rgba(220, 0, 0, 0.3)')],
-			})
-		),
-		new steelseries.Radial(
-			'canvasRadial4',
-			$.extend(initParam, {
-				titleString: $('#canvasRadial4')[0].title,
-				area: [steelseries.Section(90, 100, 'rgba(220, 0, 0, 0.3)')],
-			})
-		),
-	];
-	$.each(radials, function (index, element) {
-		element.setBackgroundColor(steelseries.BackgroundColor.BROWN);
-		element.setPointerType(steelseries.PointerType.TYPE11);
-		element.setFrameDesign(steelseries.FrameDesign.GLOSSY_METAL);
+	const radials = new Map();
+	document.querySelectorAll('.temperature-widget canvas[data-sensor-id]').forEach((canvas) => {
+		const sensorId = canvas.dataset.sensorId;
+		const [blueMin, blueMax] = blueRanges[sensorId];
+		const radial = new steelseries.Radial(canvas.id, {
+			gaugeType: steelseries.GaugeType.TYPE4,
+			size: 80,
+			titleString: canvas.title,
+			unitString: '°C',
+			minValue: 0,
+			maxValue: 140,
+			lcdDecimals: 0,
+			thresholdVisible: false,
+			section: [steelseries.Section(blueMin, blueMax, 'rgba(0, 0, 255, 0.2)')],
+			area: [steelseries.Section(100, 125, 'rgba(220, 0, 0, 0.3)')],
+		});
+		radial.setBackgroundColor(steelseries.BackgroundColor.BROWN);
+		radial.setPointerType(steelseries.PointerType.TYPE11);
+		radial.setFrameDesign(steelseries.FrameDesign.GLOSSY_METAL);
+		radials.set(sensorId, radial);
 	});
 
-	$.get({
-		url: termSensorsUrl,
-		success: function (d) {
-			const reading0 = d.find((e) => e.id == 1); if (reading0) radials[0].setValueAnimated(reading0.v);
-			const reading1 = d.find((e) => e.id == 2); if (reading1) radials[1].setValueAnimated(reading1.v);
-			const reading2 = d.find((e) => e.id == 5); if (reading2) radials[2].setValueAnimated(reading2.v);
-			const reading3 = d.find((e) => e.id == 4); if (reading3) radials[3].setValueAnimated(reading3.v);
-			const reading4 = d.find((e) => e.id == 6); if (reading4) radials[4].setValueAnimated(reading4.v);
-		},
-	});
+	function refreshTemperatures() {
+		$.ajax({
+			url: thermoSensorsUrl,
+			cache: false,
+			data: { id: Array.from(radials.keys()) },
+			traditional: true,
+			success: function (data) {
+				for (const [sensorId, radial] of radials) {
+					const reading = data?.find((point) => String(point.id) === sensorId);
+					if (reading) {
+						radial.setValueAnimated(reading.v);
+					}
+
+					const alive = reading?.alive === true;
+					radial.setBackgroundColor(alive ? steelseries.BackgroundColor.BROWN : steelseries.BackgroundColor.BLACK);
+					radial.setFrameDesign(alive ? steelseries.FrameDesign.GLOSSY_METAL : steelseries.FrameDesign.BLACK_METAL);
+					radial.setThreshold(alive ? 200 : -200);
+				}
+			},
+		});
+	}
+
+	refreshTemperatures();
+	setInterval(refreshTemperatures, 180000);
 });
