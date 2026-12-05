@@ -133,9 +133,8 @@ a {
   z-index: 1;
   align-items: center;
   width: min(var(--hero-shell), calc(100% - 80px));
-  min-height: 520px;
   margin: 0 auto;
-  padding: 92px 0 54px;
+  padding: 56px 0 44px;
   text-align: center;
 }
 
@@ -203,38 +202,32 @@ a {
   font-weight: 800;
 }
 
-.walk-in-notice span {
-  color: rgba(255, 244, 232, 0.88);
-}
-
-.hero-benefits {
-  margin-top: 18px;
-}
-
-.hero-benefits ul {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 10px;
-  margin: 14px 0 0;
-  padding: 0;
-}
-
-.hero-benefits li {
+.visit-button {
   display: inline-flex;
   align-items: center;
-  min-height: 34px;
-  padding: 0 12px;
-  border: 1px solid rgba(255, 224, 196, 0.22);
+  justify-content: center;
+  box-sizing: border-box;
+  min-height: 44px;
+  padding: 8px 16px;
+  border: 1px solid #f0c7aa;
   border-radius: var(--radius);
-  background: rgba(255, 221, 190, 0.1);
-  color: #fff;
-  font-size: 14px;
+  background: #40261a;
+  color: #fff8f1;
+  font-size: 15px;
   font-weight: 700;
+  text-decoration: none;
 }
 
-.hero-text-closing {
-  margin-top: 18px;
+.visit-button-primary {
+  background: #ffc184;
+  color: #40261a;
+}
+
+.visit-button:hover,
+.visit-button:focus-visible,
+.temperature-card:hover,
+.temperature-card:focus-visible {
+  text-decoration: underline;
 }
 
 .hero-context {
@@ -311,6 +304,13 @@ a {
   line-height: 1.2;
 }
 
+.widget-copy p {
+  margin: 2px 0 0;
+  color: #f4d8c3;
+  font-size: 14px;
+  line-height: 1.4;
+}
+
 .temperature-widget {
   flex: 0 1 auto;
   justify-content: flex-start;
@@ -320,10 +320,66 @@ a {
 
 .visitors-widget {
   flex: 0 0 auto;
+  box-sizing: border-box;
+  width: 200px;
+  padding: 12px 14px;
+  border: 1px solid rgba(255, 225, 196, 0.24);
+  border-radius: var(--radius);
+  background: #40261a;
+  color: #fff8f1;
 }
 
-.visitors-widget:has(#gauge[style*="display: none"]) {
-  display: none;
+.visitors-label {
+  display: block;
+  font-size: 15px;
+}
+
+.visitors-count {
+  display: block;
+  margin: 4px 0 8px;
+  font-size: 34px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.1;
+  overflow-wrap: anywhere;
+}
+
+.visitors-meter {
+  appearance: none;
+  display: block;
+  width: 100%;
+  height: 10px;
+  border-radius: 999px;
+  background: #795743;
+  accent-color: #ffc184;
+}
+
+.visitors-meter::-webkit-meter-bar {
+  border: 0;
+  border-radius: 999px;
+  background: #795743;
+}
+
+.visitors-meter::-webkit-meter-optimum-value {
+  border-radius: 999px;
+  background: #ffc184;
+}
+
+.visitors-meter::-moz-meter-bar {
+  border-radius: 999px;
+  background: #ffc184;
+}
+
+.visitors-scale {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 5px;
+}
+
+.visitors-scale,
+.visitors-status {
+  color: #f4d8c3;
+  font-size: 13px;
 }
 
 .temperature-item,
@@ -342,8 +398,31 @@ a {
   margin-left: 0;
 }
 
-.capacity_indicator {
-  margin-left: 0;
+.temperature-card {
+  display: grid;
+  justify-items: center;
+  gap: 4px;
+  color: #fff8f1;
+  text-decoration: none;
+}
+
+.temperature-name {
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.temperature-reading {
+  color: #ffe0bb;
+  font-size: 18px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+
+.visit-address {
+  display: grid;
+  justify-items: start;
+  gap: 10px;
+  color: var(--ink);
 }
 
 .about-block,
@@ -855,6 +934,14 @@ a.ui-button:active,
   color: #fff;
 }
 
+.contacts-table tr[aria-current="date"] > td {
+  background: #ffecd6;
+}
+
+.contacts-table tr[aria-current="date"] > td:first-child {
+  box-shadow: inset 4px 0 #9b4c21;
+}
+
 .bttr {
   overflow: hidden;
   border: 1px solid var(--line);
@@ -941,30 +1028,111 @@ a.ui-button:active,
   gap: 10px 16px;
 }
 
-#popup_down {
-  border: 1px solid rgba(210, 112, 61, 0.28);
-  border-left: 6px solid var(--copper);
-  background: #fff7eb;
+.announcement {
+  box-sizing: border-box;
+  width: min(680px, calc(100% - 32px));
+  max-height: calc(100dvh - 32px);
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid #d9ac90;
+  border-radius: 16px;
+  background: #fffaf3;
   color: var(--ink);
-  box-shadow: var(--shadow-soft);
+  box-shadow: 0 24px 80px rgba(33, 19, 13, 0.36);
 }
 
-#close,
-#close-confirm {
+.announcement[open] {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+}
+
+.announcement::backdrop {
+  background: rgba(35, 22, 17, 0.58);
+}
+
+.announcement-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px clamp(16px, 4vw, 28px);
+  background: #40261a;
+  color: #fff8f1;
+}
+
+.announcement-header h2 {
+  margin: 0;
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: clamp(21px, 4vw, 30px);
+  line-height: 1.2;
+}
+
+.announcement-body {
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding: 18px clamp(16px, 4vw, 28px);
+  font-size: 16px;
+  line-height: 1.65;
+  overflow-wrap: anywhere;
+}
+
+.announcement-body > :first-child {
+  margin-top: 0;
+}
+
+.announcement-body > :last-child {
+  margin-bottom: 0;
+}
+
+.announcement-actions {
+  display: flex;
+  justify-content: flex-end;
+  margin: 0;
+  padding: 10px clamp(16px, 4vw, 28px);
+  border-top: 1px solid #ead6c6;
+}
+
+.announcement button {
+  min-width: 44px;
+  min-height: 44px;
   border: 0;
   border-radius: var(--radius);
-  background: var(--teal-dark);
-  color: #fff;
   font-weight: 800;
-}
-
-#close-confirm {
-  margin-top: 14px;
-  padding: 10px 16px;
   cursor: pointer;
 }
 
+.announcement-close {
+  flex: 0 0 auto;
+  background: #664332;
+  color: #fff8f1;
+  font-size: 26px;
+  line-height: 1;
+}
+
+.announcement-actions button {
+  padding: 8px 20px;
+  background: #ffc184;
+  color: #40261a;
+}
+
+.announcement button:hover {
+  text-decoration: underline;
+}
+
+.announcement :focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}
+
+.announcement-body:focus-visible {
+  outline-offset: -3px;
+}
+
 @media (max-width: 1180px) {
+  .sauna-widgets {
+    flex-wrap: wrap;
+  }
+
   .top-menu {
     justify-content: center;
   }
@@ -976,11 +1144,6 @@ a.ui-button:active,
 
   .top-menu-nav > ul {
     justify-content: center;
-  }
-
-  .hero {
-    min-height: auto;
-    padding-top: 70px;
   }
 
   .services-block {
@@ -1023,7 +1186,7 @@ a.ui-button:active,
 
   .hero {
     width: min(100% - 32px, 760px);
-    padding: 56px 0 40px;
+    padding: 40px 0 36px;
   }
 
   .hero--title {
@@ -1039,6 +1202,10 @@ a.ui-button:active,
     max-width: min(calc(100% - 32px), 760px);
     margin: 0 auto 42px;
     flex-wrap: wrap;
+  }
+
+  .visitors-widget {
+    width: 100%;
   }
 
   .temperature-widget {

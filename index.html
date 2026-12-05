@@ -182,26 +182,9 @@
 					</div>
 
 					<div class="walk-in-notice">
-						<strong>Walk-ins are always welcome.</strong>
-						<span>Standard entry is first come, first served. Bookings are required for private rooms only. Please note: A valid physical ID is required for all first-time visitors.</span>
+						<strong>Walk-ins welcome</strong>
 					</div>
 
-					<div class="hero-benefits">
-						Experience the authentic benefits of our traditional Eastern European sauna:
-						<ul>
-							<li>Detoxify your body</li>
-							<li>Alleviate stress</li>
-							<li>Improve circulation</li>
-							<li>Support weight management</li>
-							<li>Enhance physical and mental wellbeing</li>
-						</ul>
-					</div>
-
-					<div class="hero-text-closing">
-						Our communal atmosphere strengthens your immune system while fostering meaningful social
-						connections. Complete your experience with authentic Eastern European cuisine and enjoy a
-						refreshing glass of premium European beer.
-					</div>
 				</div>
 				<div class="hero-context" aria-label="Steamul Sauna highlights">
 					<span>Family-owned since 2010</span>
@@ -212,35 +195,52 @@
 			<div class="sauna-widgets">
 				<div class="widget-copy">
 					<span>Live conditions</span>
-					<strong>Check the rooms before you arrive</strong>
+					<strong>Plan your visit</strong>
+					<p>See how busy the sauna is and check room temperatures before you head out.</p>
 				</div>
 				<div class="visitors-widget">
-					<span class="capacity_indicator" id="gauge" style="display: none"></span>
+					<strong class="visitors-label" id="visitors-label">Live visitor count</strong>
+					<div class="visitors-reading" id="visitors-reading" hidden>
+						<span class="visitors-count" id="visitors-count"></span>
+						<meter class="visitors-meter" id="visitors-meter" min="0" max="150" value="0" aria-labelledby="visitors-label"></meter>
+						<div class="visitors-scale" aria-hidden="true"><span>0</span><span>150 visitors</span></div>
+					</div>
+					<span class="visitors-status" id="visitors-status" role="status">Loading visitor count…</span>
 				</div>
 				<div class="temperature-widget">
 					<div class="temperature-item">
-						<a href="//thermo-sensor.azurewebsites.net">
-							<canvas id="canvasRadial1" data-sensor-id="1" title="Small Banya"></canvas>
+						<a class="temperature-card" href="https://thermo-sensor.azurewebsites.net">
+							<span class="temperature-name">Small Banya</span>
+							<canvas id="canvasRadial1" data-sensor-id="1" title="Small Banya" aria-hidden="true"></canvas>
+							<span class="temperature-reading">Loading…</span>
 						</a>
 					</div>
 					<div class="temperature-item">
-						<a href="//thermo-sensor.azurewebsites.net">
-							<canvas id="canvasRadial6" data-sensor-id="6" title="Big Banya"></canvas>
+						<a class="temperature-card" href="https://thermo-sensor.azurewebsites.net">
+							<span class="temperature-name">Big Banya</span>
+							<canvas id="canvasRadial6" data-sensor-id="6" title="Big Banya" aria-hidden="true"></canvas>
+							<span class="temperature-reading">Loading…</span>
 						</a>
 					</div>
 					<div class="temperature-item-3">
-						<a href="//thermo-sensor.azurewebsites.net">
-							<canvas id="canvasRadial2" data-sensor-id="2" title="Steam Room"></canvas>
+						<a class="temperature-card" href="https://thermo-sensor.azurewebsites.net">
+							<span class="temperature-name">Steam Room</span>
+							<canvas id="canvasRadial2" data-sensor-id="2" title="Steam Room" aria-hidden="true"></canvas>
+							<span class="temperature-reading">Loading…</span>
 						</a>
 					</div>
 					<div class="temperature-item">
-						<a href="//thermo-sensor.azurewebsites.net">
-							<canvas id="canvasRadial4" data-sensor-id="4" title="Small Sauna"></canvas>
+						<a class="temperature-card" href="https://thermo-sensor.azurewebsites.net">
+							<span class="temperature-name">Small Sauna</span>
+							<canvas id="canvasRadial4" data-sensor-id="4" title="Small Sauna" aria-hidden="true"></canvas>
+							<span class="temperature-reading">Loading…</span>
 						</a>
 					</div>
 					<div class="temperature-item">
-						<a href="//thermo-sensor.azurewebsites.net">
-							<canvas id="canvasRadial5" data-sensor-id="5" title="Big Sauna"></canvas>
+						<a class="temperature-card" href="https://thermo-sensor.azurewebsites.net">
+							<span class="temperature-name">Big Sauna</span>
+							<canvas id="canvasRadial5" data-sensor-id="5" title="Big Sauna" aria-hidden="true"></canvas>
+							<span class="temperature-reading">Loading…</span>
 						</a>
 					</div>
 				</div>
@@ -249,12 +249,10 @@
 		<main class="main-wrapper">
 			<section class="about-block" id="about">
 				<div class="container">
-					<p class="section-kicker">Our story</p>
 					<h2 class="about--title">About Us</h2>
 
 					<div class="about-content">
 						<div class="about--text">
-							<div class="about-section"></div>
 							<div class="video">
 								<iframe
 									width="480"
@@ -267,28 +265,18 @@
 								></iframe>
 							</div>
 							<p>
-								Welcome to Steamul Sauna, a family-owned sanctuary of relaxation established in 2010.
-								Born from our profound passion for authentic sauna traditions, we've created a haven
-								where health and rejuvenation flourish.
+								Steamul Sauna is a family-run Eastern European bathhouse in Mississauga, open since 2010.
+								We have five shared hot rooms: two banyas, two saunas, and a steam room.
 							</p>
 
 							<p>
-								Our mission extends beyond providing exceptional thermal experiences—we're dedicated to
-								promoting healthy lifestyles, honoring traditional family values, and ensuring every
-								visitor leaves with a sense of renewal and satisfaction.
+								You can order Eastern European food from our restaurant at the self-service kiosks.
 							</p>
 
 							<p>
-								Today, Steamul has blossomed into a beloved destination that draws sauna enthusiasts
-								from across the Greater Toronto Area, throughout Ontario, and even across the border
-								from the United States. What brings them here? The perfect blend of authentic Eastern
-								European bathhouse traditions and our unwavering commitment to exceptional service.
-							</p>
-
-							<p>
-								Step into our world where ancient sauna wisdom meets modern comfort, and experience why
-								we've become the premier destination for those seeking genuine thermal therapy and
-								relaxation.
+								<strong>Before you visit</strong><br />
+								Entry to the shared rooms is first come, first served. Only private rooms require a booking.
+								If it’s your first visit, bring a valid physical ID.
 							</p>
 							<div class="badges">
 								<a
@@ -950,17 +938,9 @@
 						<div class="bttl">
 							<div class="blockers-wrapper">
 								<div class="contacts--blocker">
-									<div class="blocker--image">
-										<img
-											src="https://res.cloudinary.com/vit100/image/upload/c_scale,w_auto/q_auto/dpr_auto/v1582746042/steamul.ca/mapicon.png"
-											alt="Address"
-											loading="lazy"
-										/>
-									</div>
-									<div class="blocker--text">
-										Steamul Sauna Mississauga<br />
-										1310 Dundas St E #14<br />
-										Mississauga, ON L4Y 2C1
+									<div class="visit-address">
+										<span>1310 Dundas St E #14<br />Mississauga, ON L4Y 2C1</span>
+										<a class="visit-button visit-button-primary" href="https://www.google.com/maps/dir/?api=1&amp;destination=Steamul%20Sauna%2C%201310%20Dundas%20St%20E%20%2314%2C%20Mississauga%2C%20ON">Get Directions</a>
 									</div>
 								</div>
 								<div class="contacts--blocker">
@@ -986,7 +966,7 @@
 									<div class="blocker--text">info@steamulsauna.ca</div>
 								</div>
 							</div>
-							<div class="contacts-table">
+							<div class="contacts-table" id="visit-hours">
 								<table>
 									<tr>
 										<td>Days</td>
@@ -1151,28 +1131,18 @@
 		<script src="https://res.cloudinary.com/vit100/raw/upload/v1513444614/Steamul_Web/steelseries-min.js"></script>
 		<script src="https://res.cloudinary.com/vit100/raw/upload/v1513444609/Steamul_Web/tween-min.js"></script>
 
-		<script src="https://res.cloudinary.com/vit100/raw/upload/v1519053571/Steamul_Web/raphael-2.1.4.min.js"></script>
-		<script src="https://res.cloudinary.com/vit100/raw/upload/v1519053570/Steamul_Web/justgage.js"></script>
 		<script src="js/thermo_visitors.js"></script>
 
-		<div id="popup_down">
-			<button id="close">X</button>
-			<svg id="warning_icon" viewBox="0 0 26.69 24.72">
-				<rect class="cls-1" x="12.09" y="7.52" width="2.38" height="9.64" rx="0.47" ry="0.47"></rect>
-				<rect class="cls-1" x="12.09" y="18.25" width="2.38" height="2.42" rx="0.53" ry="0.53"></rect>
-				<path
-					class="cls-1"
-					d="M26.4,21.2l-11-20a2.38,2.38,0,0,0-4.17,0l-11,20a2.38,2.38,0,0,0,2.08,3.52h22A2.38,2.38,0,0,0,26.4,21.2Zm-24,1.15,11-20,11,20Z"
-				></path>
-			</svg>
-			Dear clients,<br />
-			<div id="messageBody">
-				<!-- Message is here.
-		<br /> -->
+		<dialog class="announcement" id="popup_down" aria-labelledby="announcement-title">
+			<div class="announcement-header">
+				<h2 id="announcement-title" tabindex="-1" autofocus>Sauna announcement</h2>
+				<button class="announcement-close" type="submit" form="announcement-actions" aria-label="Close announcement">×</button>
 			</div>
-
-			<button id="close-confirm">Got it.</button>
-		</div>
+			<div class="announcement-body" id="messageBody" tabindex="0" role="region" aria-label="Announcement details"></div>
+			<form class="announcement-actions" id="announcement-actions" method="dialog">
+				<button type="submit">Got it</button>
+			</form>
+		</dialog>
 
 		<div class="clearfix"></div>
 

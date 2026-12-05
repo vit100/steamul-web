@@ -1,14 +1,17 @@
 (function () {
 	$(function () {
-		$('#close, #close-confirm').on('click', function() {
-			$('#popup_down').hide();
-		});
+		const weekday = new Intl.DateTimeFormat('en-CA', {
+			weekday: 'long',
+			timeZone: 'America/Toronto',
+		}).format(new Date()).toLowerCase();
+		document.querySelector(`#visit-hours #${weekday}`)?.setAttribute('aria-current', 'date');
+		const announcement = document.getElementById('popup_down');
 
 		$.get('https://steamul-scheduler.azurewebsites.net/api/scheduleAnnouncement')
 			.done(function (d) {
-				if (d && d.announcement && d.announcement.text) {
-					$('#messageBody').html(d.announcement.text); //my text is safe
-					$('#popup_down').show(1500);
+				if (announcement && d?.announcement?.text) {
+					$('#messageBody').html(d.announcement.text);
+					announcement.showModal();
 				}
 
 				if (d && d.schedule) {
