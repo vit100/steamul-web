@@ -17,48 +17,6 @@ body {
   flex-wrap: wrap;
 }
 
-#popup_down {
-  position: fixed;
-  width: 80%;
-  max-width: 600px;
-  margin: auto;
-  padding: 15px;
-  bottom: 20px;
-  left: 50%;
-  transform: translateX(-50%);
-  background-color: #feedc9;
-  border-radius: 8px;
-  border: 0px solid #000;
-  z-index: 999;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
-  box-sizing: border-box;
-  overflow-y: auto;
-  max-height: 80vh;
-  display: none;
-  line-height: 1.5;
-}
-
-#warning_icon {
-  display: inline-block;
-  width: 32px;
-  vertical-align: middle;
-  margin-right: 10px;
-}
-
-#close {
-  float: right;
-  background: #836055;
-  color: white;
-  border: none;
-  border-radius: 4px;
-  padding: 5px 10px;
-  cursor: pointer;
-  transition: background-color 0.3s;
-}
-
-#close:hover {
-  background-color: #6d4c43;
-}
 .owl-carousel {
   margin: 20px 0px;
 }
@@ -494,12 +452,6 @@ body {
   margin-bottom: 3px;
   max-width: 95px;
 }
-.capacity_indicator {
-  width: 250px;
-  height: 100px;
-  margin-left: 50px;
-}
-
 .visitors-number {
   font-size: 29px;
   margin-top: 16px;

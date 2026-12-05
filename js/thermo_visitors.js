@@ -1,49 +1,47 @@
 const visitorCountUrl = 'https://steamul-pos.azurewebsites.net/Reports/GetVisitorCount';
 const thermoSensorsUrl = 'https://thermo-sensor.azurewebsites.net/api/Thermo/6164FB7E';
 
-// Initialize gauge and temperature indicators when document is ready
+// Initialize the visitor count and temperature indicators when document is ready.
 $(function () {
-	// Create visitor gauge with improved configuration
-	const visitorGauge = new JustGage({
-		id: 'gauge',
-		value: 0,
-		min: 0,
-		max: 150,
-		label: 'Visitors now',
-		labelFontColor: '#000000',
-		hideMinMax: true,
-		// Color zones for capacity visualization
-		staticZones: [
-			{ strokeStyle: '#30B32D', min: 0, max: 130 }, // Green: Normal capacity
-			{ strokeStyle: '#FFDD00', min: 130, max: 140 }, // Yellow: High capacity
-			{ strokeStyle: '#F03E3E', min: 140, max: 150 }, // Red: Near maximum
-		],
-		// Improved animation settings
-		startAnimationTime: 700,
-		refreshAnimationTime: 700,
-		counter: true,
-	});
-	// Fetch visitor count with improved error handling and caching
-	(async function () {
+	const visitorReading = document.getElementById('visitors-reading');
+	const visitorCount = document.getElementById('visitors-count');
+	const visitorMeter = document.getElementById('visitors-meter');
+	const visitorStatus = document.getElementById('visitors-status');
+
+	async function refreshVisitors() {
 		try {
 			const response = await fetch(visitorCountUrl, {
 				method: 'GET',
+				cache: 'no-store',
 				headers: {
 					Accept: 'application/json',
-					'Cache-Control': 'no-cache',
 				},
 			});
 			if (!response.ok) {
 				throw new Error('Network response was not ok');
 			}
-			const data = await response.json();
-			visitorGauge.refresh(data.data);
-			$('#gauge').fadeIn(800);
+			const { data } = await response.json();
+			const count = typeof data === 'string' && /^\d+$/.test(data.trim()) ? Number(data) : data;
+			if (!Number.isSafeInteger(count) || count < 0) {
+				throw new Error('Invalid visitor count');
+			}
+
+			const displayCount = count.toLocaleString('en-CA');
+			visitorCount.textContent = displayCount;
+			visitorMeter.value = Math.min(count, visitorMeter.max);
+			visitorMeter.setAttribute('aria-valuetext', `${displayCount} visitors`);
+			visitorReading.hidden = false;
+			visitorStatus.hidden = true;
 		} catch (error) {
 			console.error('Error fetching visitor count:', error);
-			$('#gauge').hide();
+			visitorReading.hidden = true;
+			visitorStatus.hidden = false;
+			visitorStatus.textContent = 'Visitor count unavailable';
 		}
-	})();
+	}
+
+	refreshVisitors();
+	setInterval(refreshVisitors, 180000);
 
 	// Match the Thermo-Sensor dashboard's ranges for each sensor.
 	const blueRanges = {
@@ -56,6 +54,7 @@ $(function () {
 	const radials = new Map();
 	document.querySelectorAll('.temperature-widget canvas[data-sensor-id]').forEach((canvas) => {
 		const sensorId = canvas.dataset.sensorId;
+		const label = canvas.parentElement.querySelector('.temperature-reading');
 		const [blueMin, blueMax] = blueRanges[sensorId];
 		const radial = new steelseries.Radial(canvas.id, {
 			gaugeType: steelseries.GaugeType.TYPE4,
@@ -72,7 +71,7 @@ $(function () {
 		radial.setBackgroundColor(steelseries.BackgroundColor.BROWN);
 		radial.setPointerType(steelseries.PointerType.TYPE11);
 		radial.setFrameDesign(steelseries.FrameDesign.GLOSSY_METAL);
-		radials.set(sensorId, radial);
+		radials.set(sensorId, { radial, label });
 	});
 
 	function refreshTemperatures() {
@@ -82,16 +81,22 @@ $(function () {
 			data: { id: Array.from(radials.keys()) },
 			traditional: true,
 			success: function (data) {
-				for (const [sensorId, radial] of radials) {
-					const reading = data?.find((point) => String(point.id) === sensorId);
-					if (reading) {
-						radial.setValueAnimated(reading.v);
-					}
-
-					const alive = reading?.alive === true;
+				const readings = Array.isArray(data) ? data : [];
+				for (const [sensorId, { radial, label }] of radials) {
+					const reading = readings.find((point) => String(point?.id) === sensorId);
+					const value = reading?.v;
+					const temperature = typeof value === 'string' && value.trim() ? Number(value) : value;
+					const alive = reading?.alive === true && Number.isFinite(temperature);
+					if (alive) radial.setValueAnimated(temperature);
+					label.textContent = alive ? `${Math.round(temperature)} °C` : 'Unavailable';
 					radial.setBackgroundColor(alive ? steelseries.BackgroundColor.BROWN : steelseries.BackgroundColor.BLACK);
 					radial.setFrameDesign(alive ? steelseries.FrameDesign.GLOSSY_METAL : steelseries.FrameDesign.BLACK_METAL);
 					radial.setThreshold(alive ? 200 : -200);
+				}
+			},
+			error: function () {
+				for (const { label } of radials.values()) {
+					label.textContent = 'Unavailable';
 				}
 			},
 		});
