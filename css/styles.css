@@ -452,10 +452,6 @@ body {
   margin-bottom: 3px;
   max-width: 95px;
 }
-.visitors-number {
-  font-size: 29px;
-  margin-top: 16px;
-}
 .services-nav li:hover {
   color: #08aded;
 }
@@ -516,9 +512,6 @@ body {
 
 .services-slide.active {
   display: block;
-}
-.visitors-sign {
-  font-size: 11px;
 }
 
 .about-images img {
