@@ -10,6 +10,15 @@ h1 {
   text-align: center;
 }
 
+.menu-navigation {
+  margin: 0 18px 18px;
+  text-align: center;
+}
+
+.menu-navigation a {
+  color: #281b17;
+}
+
 img {
   display: block;
   margin-left: auto;
