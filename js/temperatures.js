@@ -1,48 +1,7 @@
-const visitorCountUrl = 'https://steamul-pos.azurewebsites.net/Reports/GetVisitorCount';
 const thermoSensorsUrl = 'https://thermo-sensor.azurewebsites.net/api/Thermo/6164FB7E';
 
-// Initialize the visitor count and temperature indicators when document is ready.
+// Initialize the temperature indicators when the document is ready.
 $(function () {
-	const visitorReading = document.getElementById('visitors-reading');
-	const visitorCount = document.getElementById('visitors-count');
-	const visitorMeter = document.getElementById('visitors-meter');
-	const visitorStatus = document.getElementById('visitors-status');
-
-	async function refreshVisitors() {
-		try {
-			const response = await fetch(visitorCountUrl, {
-				method: 'GET',
-				cache: 'no-store',
-				headers: {
-					Accept: 'application/json',
-				},
-			});
-			if (!response.ok) {
-				throw new Error('Network response was not ok');
-			}
-			const { data } = await response.json();
-			const count = typeof data === 'string' && /^\d+$/.test(data.trim()) ? Number(data) : data;
-			if (!Number.isSafeInteger(count) || count < 0) {
-				throw new Error('Invalid visitor count');
-			}
-
-			const displayCount = count.toLocaleString('en-CA');
-			visitorCount.textContent = displayCount;
-			visitorMeter.value = Math.min(count, visitorMeter.max);
-			visitorMeter.setAttribute('aria-valuetext', `${displayCount} visitors`);
-			visitorReading.hidden = false;
-			visitorStatus.hidden = true;
-		} catch (error) {
-			console.error('Error fetching visitor count:', error);
-			visitorReading.hidden = true;
-			visitorStatus.hidden = false;
-			visitorStatus.textContent = 'Visitor count unavailable';
-		}
-	}
-
-	refreshVisitors();
-	setInterval(refreshVisitors, 180000);
-
 	// Match the Thermo-Sensor dashboard's ranges for each sensor.
 	const blueRanges = {
 		1: [80, 100],
